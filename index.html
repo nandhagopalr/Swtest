@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarWebsSolution | Space, Robotics & Gaming Technology</title>
+    <meta name="description" content="StarWebsSolution pioneers next-generation space systems, autonomous robotics, and immersive gaming technology.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#04050a',
+                            900: '#090d1a',
+                            800: '#11182d',
+                        },
+                        neon: {
+                            cyan: '#00f0ff',
+                            purple: '#9d4edd',
+                            fire: '#ff5400',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #04050a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Animated Starfield Background */
+        .stars-bg {
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 40px, #00f0ff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 240px 80px, #9d4edd, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 310px 190px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 350px 250px;
+            animation: drift 60s linear infinite;
+        }
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: -350px 250px; }
+        }
+        .glass-card {
+            background: rgba(17, 24, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            transition: all 0.35s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.18);
+            transform: translateY(-6px);
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
+        }
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 32px rgba(0, 240, 255, 0.65);
+            transform: scale(1.03);
+        }
+        .whatsapp-float {
+            box-shadow: 0 4px 25px rgba(37, 211, 102, 0.45);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- Fixed Starfield & Ambient Glow -->
+    <div class="fixed inset-0 stars-bg opacity-60 pointer-events-none z-0"></div>
+    <div class="fixed top-[-15%] left-[-10%] w-[480px] h-[480px] bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[520px] h-[520px] bg-purple-600/15 rounded-full blur-[140px] pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-space-950/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <svg class="w-6 h-6 text-space-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-xl tracking-wider text-white group-hover:text-cyan-400 transition">
+                    STARWEBS<span class="text-cyan-400">SOLUTION</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide text-slate-300">
+                <a href="#home" class="hover:text-cyan-400 transition">HOME</a>
+                <a href="#domains" class="hover:text-cyan-400 transition">TECHNOLOGIES</a>
+                <a href="#about" class="hover:text-cyan-400 transition">ABOUT US</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">CONTACT</a>
+            </nav>
+
+            <a href="https://wa.me/919566428779?text=Hello%20StarWebsSolution!%20I%20would%20like%20to%20inquire%20about%20your%20services." 
+               target="_blank" rel="noopener noreferrer"
+               class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-space-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                WhatsApp Us
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-slate-200 hover:text-cyan-400 focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-space-900 border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#home" class="block text-slate-300 hover:text-cyan-400 font-semibold">HOME</a>
+            <a href="#domains" class="block text-slate-300 hover:text-cyan-400 font-semibold">TECHNOLOGIES</a>
+            <a href="#about" class="block text-slate-300 hover:text-cyan-400 font-semibold">ABOUT US</a>
+            <a href="#contact" class="block text-slate-300 hover:text-cyan-400 font-semibold">CONTACT</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative z-10 pt-36 pb-24 md:pt-44 md:pb-32 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                Next-Gen Frontier Engineering
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black text-white leading-tight tracking-tight mb-6">
+                ENGINEERING THE FUTURE OF <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-orange-500 glow-text">
+                    SPACE, ROBOTICS & GAMING
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-slate-300 text-lg md:text-xl leading-relaxed mb-10">
+                At <strong class="text-white">StarWebsSolution</strong>, we fuse orbital-grade aerospace simulation, intelligent autonomous robotics, and hyper-immersive interactive gaming worlds into unified digital realities.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#domains" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-space-950 font-display font-bold tracking-wider btn-glow">
+                    EXPLORE TECH DIVISIONS
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-display font-bold tracking-wider transition">
+                    CONNECT ON WHATSAPP
+                </a>
+            </div>
+
+            <!-- Key Telemetry Metrics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-20 pt-10 border-t border-white/10">
+                <div>
+                    <div class="font-display text-3xl font-black text-cyan-400">360°</div>
+                    <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">Orbital Simulation</div>
+                </div>
+                <div>
+                    <div class="font-display text-3xl font-black text-purple-400">AI-Core</div>
+                    <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">Autonomous Robotics</div>
+                </div>
+                <div>
+                    <div class="font-display text-3xl font-black text-orange-400">Next-Gen</div>
+                    <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">3D Game Engines</div>
+                </div>
+                <div>
+                    <div class="font-display text-3xl font-black text-emerald-400">24/7</div>
+                    <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">WhatsApp Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Technology Divisions -->
+    <section id="domains" class="relative z-10 py-24 px-6 bg-space-900/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-cyan-400 font-display text-xs font-bold tracking-widest uppercase">CORE INNOVATION PILLARS</span>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-white mt-2">OUR TECHNOLOGY DOMAINS</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Space Tech -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white mb-3">Space Technology</h3>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Telemetry visualization dashboards, satellite mission simulators, orbital mechanics modeling, and interactive space-exploration web platforms built for education and aerospace innovators.
+                    </p>
+                    <ul class="space-y-2 text-sm text-cyan-300 font-medium">
+                        <li>• Satellite Telemetry & Orbit Modeling</li>
+                        <li>• Mission Control Web Interfaces</li>
+                        <li>• Aerospace Digital Twins</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Robotics -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white mb-3">Autonomous Robotics</h3>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Smart robotic control interfaces, IoT hardware integration, AI vision prototypes, and automated rover systems designed for industrial precision and STEM innovation.
+                    </p>
+                    <ul class="space-y-2 text-sm text-purple-300 font-medium">
+                        <li>• Embedded IoT & Rover Control Systems</li>
+                        <li>• AI Pathfinding & Sensor Telemetry</li>
+                        <li>• Custom Robotics Software Suites</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Gaming Tech -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-orange-400 mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 005.427-.63 48.05 48.05 0 00.582-4.717.532.532 0 00-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 00.658-.663 48.422 48.422 0 00-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 01-.61-.58v0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white mb-3">Gaming Technology</h3>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        High-octane sci-fi game design, WebGL/3D interactive worlds, real-time physics engines, and gamified simulation platforms that captivate players across web and mobile.
+                    </p>
+                    <ul class="space-y-2 text-sm text-orange-300 font-medium">
+                        <li>• Sci-Fi & Mecha Game Development</li>
+                        <li>• Interactive 3D WebGL Experiences</li>
+                        <li>• Real-Time Multiplayer & Physics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="relative z-10 py-24 px-6">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-cyan-400 font-display text-xs font-bold tracking-widest uppercase">WHO WE ARE</span>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-white mt-2 mb-6">
+                    ABOUT <span class="text-cyan-400">STARWEBSSOLUTION</span>
+                </h2>
+                <p class="text-slate-300 text-lg leading-relaxed mb-5">
+                    <strong class="text-white">StarWebsSolution</strong> is a forward-thinking technology studio dedicated to bridging the gap between deep-tech engineering and interactive digital experiences. Founded with a passion for cosmic exploration, intelligent machines, and next-generation gaming, we build solutions that inspire curiosity and push technical boundaries.
+                </p>
+                <p class="text-slate-300 leading-relaxed mb-8">
+                    Whether we are architecting real-time space telemetry interfaces, programming autonomous robotic systems, or crafting high-energy gaming environments, our mission remains clear: deliver futuristic, reliable, and high-impact technology tailored to tomorrow's visionaries.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <h4 class="font-display font-bold text-cyan-400 text-sm mb-1">OUR MISSION</h4>
+                        <p class="text-slate-300 text-sm">To democratize space, robotics, and interactive gaming tech through bold engineering and creative design.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <h4 class="font-display font-bold text-purple-400 text-sm mb-1">OUR VISION</h4>
+                        <p class="text-slate-300 text-sm">Becoming a premier hub where aerospace simulation, AI robotics, and immersive entertainment converge.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Tech HUD Card -->
+            <div class="glass-card rounded-3xl p-8 md:p-10 border border-cyan-500/30">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                    <span class="font-display text-xs tracking-widest text-cyan-400">SYSTEM STATUS // ONLINE</span>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">ACTIVE STUDIO</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span class="text-white">Aerospace & Orbital Web Systems</span>
+                            <span class="text-cyan-400">98%</span>
+                        </div>
+                        <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 w-[98%]"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span class="text-white">Robotics Control & AI Automation</span>
+                            <span class="text-purple-400">95%</span>
+                        </div>
+                        <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 w-[95%]"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-2">
+                            <span class="text-white">3D Gaming Engines & Interactive UI</span>
+                            <span class="text-orange-400">96%</span>
+                        </div>
+                        <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-orange-500 to-amber-400 w-[96%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/10 text-sm text-slate-400">
+                    Direct project consultations, custom builds, and collaboration inquiries are handled rapidly via our official WhatsApp desk.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (WhatsApp Only) -->
+    <section id="contact" class="relative z-10 py-24 px-6 bg-space-900/60 border-t border-white/10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-emerald-400 font-display text-xs font-bold tracking-widest uppercase">DIRECT COMMUNICATION CHANNEL</span>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-white mt-2">CONTACT US</h2>
+                <p class="text-slate-300 max-w-xl mx-auto mt-4">
+                    Have a project in space tech, robotics, or gaming? Reach out directly to <strong class="text-white">StarWebsSolution</strong>. Please note that our support line operates strictly via <strong class="text-emerald-400">WhatsApp Only</strong>.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- Left Info Card -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-6">
+                            WHATSAPP ONLY • NO VOICE CALLS
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-3">StarWebsSolution Desk</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            Send us a message on WhatsApp with your project idea, partnership inquiry, or technical requirements. Our team responds promptly with tailored solutions.
+                        </p>
+
+                        <div class="p-5 rounded-xl bg-space-950/80 border border-emerald-500/30 mb-6">
+                            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Official WhatsApp Number</div>
+                            <div class="font-display text-2xl sm:text-3xl font-black text-emerald-400 tracking-wider">
+                                +91 95664 28779
+                            </div>
+                            <div class="text-xs text-amber-300 mt-2 font-medium">
+                                * Strictly WhatsApp messages only (Text / Voice Notes)
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/919566428779?text=Hello%20StarWebsSolution!%20I%20visited%20your%20website%20and%20want%20to%20discuss%20a%20project." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-space-950 font-display font-bold text-center tracking-wider transition flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/25">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        CHAT ON WHATSAPP NOW
+                    </a>
+                </div>
+
+                <!-- Right Interactive Quick-Message Builder -->
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Quick WhatsApp Message Launcher</h3>
+                    <p class="text-slate-400 text-sm mb-6">Fill out the details below to pre-fill and launch your message directly in WhatsApp.</p>
+
+                    <form id="whatsapp-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Your Name</label>
+                            <input type="text" id="wa-name" required placeholder="Enter your name"
+                                   class="w-full px-4 py-3 rounded-xl bg-space-950/90 border border-white/15 text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Technology Area</label>
+                            <select id="wa-topic"
+                                    class="w-full px-4 py-3 rounded-xl bg-space-950/90 border border-white/15 text-white focus:outline-none focus:border-cyan-400">
+                                <option value="Space Technology">Space Technology & Simulation</option>
+                                <option value="Robotics & Automation">Robotics & AI Automation</option>
+                                <option value="Gaming Technology">Gaming Technology & 3D Worlds</option>
+                                <option value="Custom Web/Tech Solution">Custom Web & Tech Solution</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Project Brief</label>
+                            <textarea id="wa-message" rows="3" required placeholder="Tell us about your project or inquiry..."
+                                      class="w-full px-4 py-3 rounded-xl bg-space-950/90 border border-white/15 text-white focus:outline-none focus:border-cyan-400"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-space-950 font-display font-bold tracking-wider transition btn-glow">
+                            SEND VIA WHATSAPP &rarr;
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-8 px-6 border-t border-white/10 bg-space-950 text-center text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-display font-bold text-white tracking-wider">
+                STARWEBS<span class="text-cyan-400">SOLUTION</span>
+            </div>
+            <div>
+                &copy; 2026 StarWebsSolution. Space, Robotics &amp; Gaming Technology.
+            </div>
+            <div class="text-emerald-400 font-semibold">
+                WhatsApp Only: 9566428779
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919566428779?text=Hello%20StarWebsSolution!" target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-space-950 flex items-center justify-center whatsapp-float transition transform hover:scale-110">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // WhatsApp Form Launcher
+        document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('wa-name').value.trim();
+            const topic = document.getElementById('wa-topic').value;
+            const msg = document.getElementById('wa-message').value.trim();
+            const text = `Hello StarWebsSolution!%0A*Name:* ${encodeURIComponent(name)}%0A*Domain:* ${encodeURIComponent(topic)}%0A*Inquiry:* ${encodeURIComponent(msg)}`;
+            window.open(`https://wa.me/919566428779?text=${text}`, '_blank');
+        });
+    </script>
+</body>
+</html>
